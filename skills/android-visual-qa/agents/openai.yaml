@@ -1,0 +1,5 @@
+interface:
+  display_name: "Android Visual QA"
+  short_description: "Compare Android UI with structured evidence"
+  default_prompt: "Use $android-visual-qa to compare this Android UI with its approved baseline."
+

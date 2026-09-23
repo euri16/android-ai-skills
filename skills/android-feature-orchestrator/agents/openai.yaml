@@ -1,0 +1,5 @@
+interface:
+  display_name: "Android Feature Orchestrator"
+  short_description: "Take Android features from intent to evidence"
+  default_prompt: "Use $android-feature-orchestrator to guide this Android feature from discovery through verified delivery."
+

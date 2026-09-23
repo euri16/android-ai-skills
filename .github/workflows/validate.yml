@@ -1,0 +1,31 @@
+name: Validate skills
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install validation dependencies
+        run: >-
+          python3 -m pip install
+          'Pillow>=9'
+          'skills-ref @ git+https://github.com/agentskills/agentskills.git#subdirectory=skills-ref'
+      - run: python3 scripts/validate_repository.py
+      - name: Validate against the Agent Skills specification
+        run: |
+          for skill in skills/*; do
+            skills-ref validate "$skill"
+          done
+      - name: Compile Python helpers
+        run: python3 -m compileall -q scripts skills

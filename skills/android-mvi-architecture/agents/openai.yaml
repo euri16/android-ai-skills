@@ -1,0 +1,5 @@
+interface:
+  display_name: "Android MVI Architecture"
+  short_description: "Design predictable Android state and intent flows"
+  default_prompt: "Use $android-mvi-architecture to design or review this Android feature's state flow."
+

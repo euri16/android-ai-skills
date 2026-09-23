@@ -1,0 +1,5 @@
+interface:
+  display_name: "Android Unit Testing"
+  short_description: "Create focused tests with the project's stack"
+  default_prompt: "Use $android-unit-testing to add focused tests for this Android behavior."
+
