@@ -13,6 +13,7 @@ The collection focuses on the work that happens after a prompt: clarifying inten
 | [`android-unit-testing`](skills/android-unit-testing/SKILL.md) | Add or repair focused local tests using the project's existing test stack |
 | [`android-emulator-control`](skills/android-emulator-control/SKILL.md) | Build, install, drive, and inspect an Android app on an emulator or device |
 | [`android-visual-qa`](skills/android-visual-qa/SKILL.md) | Compare rendered Android UI against a baseline or approved design |
+| [`android-qa-journeys`](skills/android-qa-journeys/SKILL.md) | Write manual QA journeys from acceptance criteria and triage their runs |
 
 Each skill follows the [Agent Skills specification](https://agentskills.io/specification). The files are intentionally client-neutral. Product-specific metadata under `agents/` is optional and does not replace the portable `SKILL.md` entry point.
 

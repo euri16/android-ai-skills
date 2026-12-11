@@ -1,0 +1,4 @@
+interface:
+  display_name: "Android QA Journeys"
+  short_description: "Write journeys from acceptance criteria and triage runs"
+  default_prompt: "Use $android-qa-journeys to write journeys for these acceptance criteria."
