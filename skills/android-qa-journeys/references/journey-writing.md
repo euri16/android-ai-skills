@@ -56,6 +56,12 @@ Beyond one positive case per criterion, consider:
 
 Pick by risk. A handful of journeys that each check a criterion precisely beats many journeys that only walk through screens.
 
+These heuristics come from established exploratory testing practice:
+
+- Edit, persistence, and state heuristics: CRUD and "Follow the Data" in the [Test Heuristics Cheat Sheet](https://www.ministryoftesting.com/articles/test-heuristics-cheat-sheet) by Elisabeth Hendrickson, James Lyndsay, and Dale Emery.
+- Cross-screen consistency: the "Product" consistency oracle (each element consistent with comparable elements in the same product) in Michael Bolton and James Bach's [FEW HICCUPPS](https://developsense.com/blog/2012/07/few-hiccupps).
+- Dates and time zones: "Crossing Time Zones" in the same cheat sheet, and the time zone anti-patterns in Philip Koopman's [Date and Time](https://users.ece.cmu.edu/~koopman/lectures/ece642/19_DateTime.pdf) lecture.
+
 ## Open questions
 
 List every gap the criteria leave: undefined messages, limits, ordering, rounding, empty states, and time zone rules. Ask the user instead of inferring the answer from code.
