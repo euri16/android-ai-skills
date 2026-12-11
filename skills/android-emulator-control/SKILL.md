@@ -22,7 +22,9 @@ Do not guess package IDs, activity names, variants, output paths, or emulator na
 
 ## Prefer Android CLI
 
-When a modern Android CLI is installed, inspect `android --help` and the relevant subcommand help, then use supported commands for project description, emulator management, install, run, layout inspection, screenshots, and Journeys. Record the CLI version because the command surface can change.
+When a modern Android CLI is installed, inspect `android --help` and the relevant subcommand help, then use supported commands for project description, emulator management (`android emulator`), install and launch (`android install`, `android run`), layout inspection (`android layout`), screenshots (`android screen capture`), and input (`android input`). Record the CLI version because the command surface can change.
+
+Journeys are not a CLI command. A journey is an XML test case that an agent executes by following the official `android-cli` skill (section "Running journey tests") or that Android Studio runs. Use `android-qa-journeys` to write journeys from acceptance criteria, and this skill's build, install, and evidence practices to prepare the device before running them.
 
 If `android` resolves to the deprecated SDK tool or lacks the needed command, use Gradle, `adb`, and `emulator` directly. State which path was used.
 
@@ -40,7 +42,9 @@ Never continue runtime QA after a failed build or install. The old artifact may 
 
 ## Interact semantically
 
-Use accessibility text, content descriptions, resource IDs, Android CLI semantic actions, or UI hierarchy bounds. Use `scripts/ui.py` for simple ADB fallback discovery and taps. Use coordinates only when no stable semantic target exists, and document device resolution and orientation.
+Target elements by accessibility text, content description, or resource ID. With the Android CLI, discover them with `android layout` and act with `android input` selectors, for example `android input tap 'text=Save,clickable=true'` or `android input text 'Groceries' 'id=title'`; the default `--match=single` fails when several elements match, which is safer than tapping the wrong one. Some official examples still tap `center` coordinates from `android layout` with `adb shell input`; prefer selectors when the installed CLI supports them.
+
+Without the Android CLI, use `scripts/ui.py` for semantic discovery and taps over ADB. Use coordinates only when no stable semantic target exists, and document device resolution and orientation.
 
 After every material action, observe at least one relevant signal: screenshot, layout hierarchy, current activity, log output, process state, or visible UI result.
 

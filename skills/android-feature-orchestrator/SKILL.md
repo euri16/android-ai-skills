@@ -27,7 +27,7 @@ Ask focused questions in small rounds. Do not begin implementation while a high-
 
 ### 2. Establish the contract
 
-Write the agreed feature contract. Connect every acceptance criterion to planned evidence: unit test, integration test, UI test, static check, build, Android CLI Journey, emulator or device observation, or guided human test.
+Write the agreed feature contract. Connect every acceptance criterion to planned evidence: unit test, integration test, UI test, static check, build, journey (written with `android-qa-journeys`), emulator or device observation, or guided human test.
 
 State assumptions and exclusions. Get explicit confirmation when the contract contains a product choice the repository cannot resolve.
 
@@ -39,7 +39,7 @@ State assumptions and exclusions. Get explicit confirmation when the contract co
 - Record versions and commands that affect reproducibility.
 - Keep credentials, user data, production data, and private configuration out of code, fixtures, screenshots, and logs.
 
-Use `android-mvi-architecture` only when the project uses MVI or the user has selected it. Use `android-unit-testing` for local test design. Use `android-emulator-control` and `android-visual-qa` for runtime validation when those capabilities are needed and available.
+Use `android-mvi-architecture` only when the project uses MVI or the user has selected it. Use `android-unit-testing` for local test design. Use `android-qa-journeys` to turn acceptance criteria into journeys, and `android-emulator-control` and `android-visual-qa` for runtime validation when those capabilities are needed and available.
 
 ### 4. Review independently
 
@@ -55,7 +55,7 @@ Rerun affected checks after each repair. Repeat review when the fix materially c
 
 ### 5. Verify on Android
 
-Prefer Android CLI for supported build, install, emulator, layout, screen, and Journey operations. Discover its actual command surface and version first. Use Gradle and Android SDK tools as fallbacks when required.
+Prefer Android CLI for supported build, install, emulator, layout, screen, and input operations, and run journeys through the official `android-cli` skill or Android Studio. Discover its actual command surface and version first. Use Gradle and Android SDK tools as fallbacks when required.
 
 Verify the installed artifact was produced from the current code. Force-stop and relaunch instead of assuming an install restarted the process. Exercise the primary flow, persistence or restoration behavior, failure paths, accessibility semantics, relevant configurations, logs, and layout. Preserve reproducible commands and evidence paths.
 
